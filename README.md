@@ -1,21 +1,26 @@
-# Thiqah downloads page
+# Thiqah downloads
 
-Static page for GitHub Pages. Nothing to build.
+The page clients download the Thiqah apps from: https://thiqahpos.github.io
+English by default with an Arabic button. Windows comes first.
 
-- `index.html` – the page (English by default, Arabic button, Windows first).
-- `apps.json` – version, build and link of every app on every device. **The only file to change for a new release.**
+## Put a new version on the page
 
-## apps.json
+Publish a [release](https://github.com/thiqahpos/thiqahpos.github.io/releases/new) with one `.exe` or `.apk` and this tag:
 
-- `windows` / `android`: `version`, `build`, `url` (direct file link, so the download starts at once):
-  `https://github.com/<owner>/<repo>/releases/download/<tag>/<file>`
-- `ios`: `version`, `build`, `testflight` (public TestFlight link; empty = the WhatsApp button).
-- A device set to `null` shows "not available".
-- `whatsapp`: number with country code, digits only.
-- `draft: true`: buttons without a link only show a message. Set to `false` before sending the page to clients.
+    <app>-<device>-<version>-<build>      cashier-windows-1.3.2-7      waiter-android-1.1.2-5
+
+Apps: `cashier`, `waiter`, `kds`, `cds`, `notifier`. Devices: `windows`, `android`.
+
+The page shows the highest version and build of each app within a minute or two.
+
+- Hide a version: edit its release and tick **Set as a pre-release**. The page goes back to the one before it.
+- Show it again: untick it.
+- A wrong tag or a missing file: the "Update page from Releases" run in Actions fails and says what is wrong.
+
+## iPhone and WhatsApp
+
+Edited by hand in `apps.json`: `ios` (version and build) and `whatsapp`. The Windows and Android entries there are written by the workflow.
 
 ## Links to send
 
-`/` Windows · `/#waiter` one app on Windows · `/#waiter-android` · `/#waiter-ios` · `/#android` · `/#ios`
-
-Apps: `cashier`, `waiter`, `kds`, `cds`, `notifier`.
+`/` Windows, `/#waiter` one app on Windows, `/#waiter-android`, `/#waiter-ios`, `/#android`, `/#ios`

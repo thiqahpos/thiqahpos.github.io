@@ -1,0 +1,59 @@
+name: Update page from Releases
+
+# A release was published, hidden (Pre-release), shown again or deleted →
+# apps.json gets the newest file of every app, and the page is rebuilt.
+
+on:
+  release:
+    types: [published, unpublished, edited, deleted, prereleased, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-page
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Read releases
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq 'add // []' > "$RUNNER_TEMP/releases.json"
+
+      # A badly named release must not stop the good ones: it fails the run
+      # (last step) after the page is updated.
+      - name: Update apps.json
+        id: apps
+        run: |
+          python3 .github/scripts/update_apps.py "$RUNNER_TEMP/releases.json" apps.json && bad=0 || bad=$?
+          echo "bad=$bad" >> "$GITHUB_OUTPUT"
+          python3 -m json.tool apps.json > /dev/null
+
+      - name: Publish the page
+        run: |
+          if git diff --quiet -- apps.json; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update apps.json from Releases" -- apps.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Commits made by a workflow don't rebuild Pages by themselves.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Report releases the page could not read
+        if: steps.apps.outputs.bad != '0'
+        run: |
+          echo "See the errors in the 'Update apps.json' step."
+          exit 1

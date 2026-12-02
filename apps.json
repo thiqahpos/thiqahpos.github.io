@@ -3,7 +3,11 @@
   "whatsapp": "96894755857",
   "apps": {
     "cashier": {
-      "windows": null,
+      "windows": {
+        "version": "1.3.2",
+        "build": 7,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/cashier-windows-1.3.2-7/ThiqahCashier1.3.2.exe"
+      },
       "android": null,
       "ios": {
         "version": "1.3.2",

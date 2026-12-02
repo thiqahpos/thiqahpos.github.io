@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiqah Downloads</title>
+<meta name="description" content="Download the Thiqah apps: Cashier, Waiter, KDS, CDS and Notifier.">
+<meta property="og:title" content="Thiqah Downloads">
+<meta property="og:description" content="Cashier, Waiter, KDS, CDS and Notifier for Windows, iPhone, iPad and Android.">
+<meta name="theme-color" content="#4073ff">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: blue brand band with the device choice, then one list of apps whose
+   main button follows the chosen device, then the install steps for it. */
+:root{
+  --brand:#4073ff; --on-brand:#fff; --brand-deep:#2450cf;
+  --bg:#f1f3f6; --surface:#fff; --ink:#130b33; --muted:#5d6480; --line:#dde2ec; --soft:#e8eeff;
+  --link:#2450cf; --ok:#1c7c54;
+  --display:"Readex Pro","Segoe UI",Tahoma,sans-serif;
+  --text:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --brand-deep:#2f5fe6; --bg:#0f1220; --surface:#181c2e; --ink:#eef1fb; --muted:#a3abc6; --line:#2b3150; --soft:#222a49;
+  --link:#9db6ff; --ok:#6fd3a6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --brand-deep:#2f5fe6; --bg:#0f1220; --surface:#181c2e; --ink:#eef1fb; --muted:#a3abc6; --line:#2b3150; --soft:#222a49;
+  --link:#9db6ff; --ok:#6fd3a6; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--text)}
+h1,h2,h3,p,ol{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb74a;outline-offset:2px}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.band{background:var(--brand);color:var(--on-brand);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.bar img{width:132px;height:auto;display:block}
+.lang{background:none;border:1px solid #ffffff80;border-radius:8px;padding:5px 14px;color:#fff;font-weight:500}
+.lang:hover{background:#ffffff22}
+.hero{display:grid;gap:26px;padding-block:22px 36px}
+.hero h1{font:600 clamp(1.9rem,5vw,2.9rem)/1.3 var(--display);text-wrap:balance}
+.hero p{max-width:56ch;margin-top:8px;color:#fff}
+.pick{display:grid;gap:10px}
+.pick span{font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg button{flex:1 1 170px;max-width:240px;display:flex;align-items:center;gap:12px;text-align:start;background:var(--brand-deep);color:#fff;border:2px solid transparent;border-radius:12px;padding:12px 16px;font-weight:600}
+.seg button:hover{border-color:#ffffff80}
+.seg button[aria-pressed="true"]{background:#fff;color:#130b33}
+.seg svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.seg small{display:block;font-weight:400;font-size:.8rem;line-height:1.4}
+
+main{padding-block:32px 48px;display:grid;gap:40px}
+.apps{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.app{display:grid;grid-template-columns:172px minmax(0,1fr) 248px;gap:28px;align-items:center;padding:26px 28px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.app:first-child{border-top:0}
+.app.target{background:var(--soft)}
+.app h2{font:600 1.3rem/1.4 var(--display);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.tag{font:500 .8rem/1.6 var(--text);color:var(--ok)}
+.app .what{color:var(--muted);max-width:46ch;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.copy{background:none;border:0;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.get{display:grid;gap:10px}
+.btn{display:grid;place-items:center;text-align:center;text-decoration:none;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--brand-deep);color:#fff;font-weight:600;padding:10px 16px}
+.btn:hover{filter:brightness(1.1)}
+.alt{color:var(--link);text-align:center;font-size:.92rem;text-underline-offset:3px}
+.none{min-height:50px;display:grid;place-items:center;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.92rem;padding:8px}
+
+/* Each app drawn on the device it normally runs on */
+.dev{height:112px;display:grid;place-items:center}
+.scr{direction:ltr;background:#f1f3f6;border:5px solid #130b33;border-radius:9px;overflow:hidden;display:grid;gap:4px;padding:5px;box-shadow:0 0 0 1px #8a93b355}
+.scr i{display:block;border-radius:2px;background:#c9d1e3}
+.till{width:158px;height:108px;grid-template-columns:48px 1fr}
+.till .cart{background:#fff;border-radius:3px;display:flex;flex-direction:column;gap:5px;padding:5px}
+.till .cart i{height:4px}.till .cart i:last-child{margin-top:auto;height:12px;background:#4073ff}
+.till .menu{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:14px 1fr 1fr;gap:4px}
+.till .menu i{background:#fff;border-bottom:3px solid #4073ff}.till .menu i:nth-child(-n+4){background:#4073ff;border:0}
+.phone{width:60px;height:112px;border-radius:12px;grid-template-rows:12px 12px 1fr 1fr 1fr;grid-template-columns:repeat(3,1fr)}
+.phone i{background:#fff}.phone i:nth-child(-n+6){background:#4073ff}
+.wall{width:168px;height:100px;grid-template-columns:repeat(3,1fr);background:#23283c}
+.wall div{background:#fff;border-radius:3px;display:flex;flex-direction:column;gap:5px;padding:0 4px 5px}
+.wall div::before{content:"";height:13px;margin-inline:-4px;border-radius:3px 3px 0 0;background:#1c9a62}
+.wall div:nth-child(2)::before{background:#e8912d}.wall div:nth-child(3)::before{background:#d8453f}
+.wall i{height:4px}.wall i:last-child{margin-top:auto;height:10px;background:#4073ff}
+.cust{width:158px;height:100px;grid-template-columns:1fr 1fr}
+.cust .sum{display:flex;flex-direction:column;gap:6px;padding:6px;background:#fff;border-radius:3px}
+.cust .sum i{height:4px}.cust b{background:#4073ff;color:#fff;border-radius:3px;display:grid;place-items:center;font:600 17px var(--display)}
+.ready{width:168px;height:100px;grid-template-columns:1fr 1fr;background:#130b33;color:#fff}
+.ready div{display:grid;align-content:center;justify-items:center;font:600 15px/1.45 var(--display);border-radius:3px;background:#2a2450;font-variant-numeric:tabular-nums}
+.ready div:last-child{background:#1c7c54;font-size:21px}
+
+.help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 40px}
+.help h2{font:600 1.4rem/1.4 var(--display)}
+.help p{color:var(--muted);margin-top:6px}
+.help ol{padding-inline-start:1.4em;display:grid;gap:10px}
+.help li::marker{color:var(--link);font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--muted);font-size:.9rem}
+.toast{position:fixed;inset-inline:0;bottom:0;display:grid;place-items:center;padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.toast span{background:#130b33;color:#fff;border:1px solid #4a4379;border-radius:10px;padding:10px 18px}
+@media (max-width:820px){
+  .app{grid-template-columns:120px minmax(0,1fr);gap:16px 18px;padding:22px 18px}
+  .dev{height:80px}.scr{zoom:.7}
+  .get{grid-column:1/-1}
+  .help{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .seg button{max-width:none;flex-direction:column;gap:4px;text-align:center;padding:12px 4px;font-size:.92rem}
+  .seg small{display:none}
+  .app{grid-template-columns:92px minmax(0,1fr)}.scr{zoom:.54}.dev{height:64px;align-self:start}
+}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="bar"><img src="logo.png" alt="Thiqah"><button class="lang" id="lang"></button></div>
+  <div class="hero">
+    <div><h1 id="h1"></h1><p id="lead"></p></div>
+    <div class="pick"><span id="pickL"></span><div class="seg" id="seg" role="group"></div></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="apps" id="apps"></div>
+  <section class="help" id="help"></section>
+</main>
+<footer class="wrap"><p id="foot"></p></footer>
+<div class="toast" id="toast" role="status" hidden><span></span></div>
+
+<script>
+const T={
+ ar:{other:'English',h1:'حمّل تطبيقات ثقة',lead:'اختر جهازك، ويظهر لك زر التحميل المناسب لكل تطبيق.',pick:'على أي جهاز تريد التثبيت؟',
+  ver:'الإصدار',copy:'نسخ رابط التطبيق',copied:'تم نسخ الرابط',none:'غير متوفر لهذا الجهاز حالياً',soon:'الرابط قيد الإضافة',fail:'تعذّر تحميل الروابط. حدّث الصفحة.',
+  foot:'ثقة لأنظمة نقاط البيع',wa:n=>`السلام عليكم، أريد تثبيت ${n} على آيفون / آيباد.\nالبريد الإلكتروني: `,
+  os:{windows:['ويندوز','كمبيوتر أو شاشة كاشير'],ios:['آيفون وآيباد','عبر TestFlight'],android:['أندرويد','هاتف أو تابلت']},
+  get:{windows:'تحميل لويندوز',android:'تحميل لأندرويد',ios:'تواصل معنا عبر واتساب',tf:'تثبيت عبر TestFlight'},
+  help:{windows:['بعد التحميل على ويندوز','التثبيت يحتاج دقيقة تقريباً.',['افتح الملف الذي تم تحميله.','إذا ظهرت رسالة حماية من ويندوز، اضغط More info ثم Run anyway.','أكمل التثبيت، ثم افتح التطبيق وأدخل رقم الحساب ورمز الجهاز.']],
+   ios:['التثبيت على آيفون وآيباد','نضيفك بأنفسنا، وتصلك دعوة على بريدك.',['تواصل معنا عبر واتساب وأرسل البريد الإلكتروني المستخدم في App Store على جهازك.','حمّل تطبيق TestFlight من App Store.','افتح الدعوة التي تصلك على البريد من نفس الجهاز، واضغط تثبيت.','افتح التطبيق وأدخل رقم الحساب ورمز الجهاز.']],
+   android:['بعد التحميل على أندرويد','قد يطلب الجهاز إذن التثبيت في أول مرة.',['افتح الملف الذي تم تحميله.','إذا طلب الجهاز السماح بالتثبيت من المتصفح، وافق وارجع للملف.','افتح التطبيق وأدخل رقم الحساب ورمز الجهاز.']]}},
+ en:{other:'العربية',h1:'Download Thiqah apps',lead:'Choose your device and each app shows the right download.',pick:'Which device are you installing on?',
+  ver:'Version',copy:'Copy app link',copied:'Link copied',none:'Not available for this device yet',soon:'This link is being added',fail:'The links did not load. Refresh the page.',
+  foot:'Thiqah point of sale',wa:n=>`Hello, I would like to install ${n} on iPhone / iPad.\nEmail: `,
+  os:{windows:['Windows','PC or cashier terminal'],ios:['iPhone and iPad','Through TestFlight'],android:['Android','Phone or tablet']},
+  get:{windows:'Download for Windows',android:'Download for Android',ios:'Contact us on WhatsApp',tf:'Install with TestFlight'},
+  help:{windows:['After downloading on Windows','Installing takes about a minute.',['Open the downloaded file.','If Windows shows a protection message, choose More info, then Run anyway.','Finish the setup, open the app and enter your account number and device code.']],
+   ios:['Installing on iPhone and iPad','We add you ourselves and an invitation reaches your email.',['Contact us on WhatsApp and send the email used for the App Store on your device.','Install TestFlight from the App Store.','Open the invitation email on the same device and choose Install.','Open the app and enter your account number and device code.']],
+   android:['After downloading on Android','The first time, the device may ask for permission to install.',['Open the downloaded file.','If asked to allow installs from the browser, accept and go back to the file.','Open the app and enter your account number and device code.']]}}};
+const I='<i></i>';
+// Names, texts and drawings. Versions and links are in apps.json.
+const APPS=[
+ {id:'cashier',ar:['ثقة كاشير','التطبيق الأساسي: البيع والدفع والطباعة والتقارير. باقي التطبيقات تتصل به.','ابدأ من هنا'],en:['Thiqah Cashier','The main app: selling, payments, printing and reports. The other apps connect to it.','Start here'],
+  art:`<div class="scr till"><div class="cart">${I.repeat(5)}</div><div class="menu">${I.repeat(12)}</div></div>`},
+ {id:'waiter',ar:['ثقة ويتر','يأخذ النادل الطلب من الطاولة ويرسله مباشرة إلى الكاشير والمطبخ.'],en:['Thiqah Waiter','Waiters take orders at the table and send them straight to the cashier and kitchen.'],
+  art:`<div class="scr phone">${I.repeat(15)}</div>`},
+ {id:'kds',ar:['ثقة شاشة المطبخ','تعرض الطلبات للطهاة بالترتيب، مع الوقت وأي تعديل أو إلغاء.'],en:['Thiqah KDS','The kitchen screen. Shows cooks the orders in sequence, with timing and any change or cancellation.'],
+  art:`<div class="scr wall">${('<div>'+I.repeat(4)+'</div>').repeat(3)}</div>`},
+ {id:'cds',ar:['ثقة شاشة العميل','يرى العميل طلبه والمبلغ أمامه أثناء الدفع.'],en:['Thiqah CDS','The customer screen. Customers see their order and total while paying.'],
+  art:`<div class="scr cust"><div class="sum">${I.repeat(5)}</div><b>2.403</b></div>`},
+ {id:'notifier',ar:['ثقة شاشة الاستلام','تعرض أرقام الطلبات قيد التحضير والجاهزة للاستلام.'],en:['Thiqah Notifier','The pickup screen. Shows the order numbers being prepared and ready for pickup.'],
+  art:`<div class="scr ready"><div><span>131</span><span>132</span><span>133</span></div><div><span>129</span><span>130</span></div></div>`}];
+const ICON={windows:'<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>',
+ ios:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="12.5" height="18" rx="2"/><path d="M15.5 9H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-5M8 18h2.5"/></svg>',
+ android:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'};
+const $=id=>document.getElementById(id);
+let os='windows',lang='en',data=null,failed=false,target='',timer;
+// Links: #waiter = Windows, #waiter-android, #waiter-ios, #android, #ios.
+function readHash(){
+  const h=location.hash.slice(1),m=h.match(/^(?:(.+)-)?(android|ios|windows)$/);
+  target=m?(m[1]||''):h; if(m)os=m[2]; else if(h)os='windows';
+}
+const linkOf=id=>location.href.split('#')[0]+'#'+id+(os==='windows'?'':'-'+os);
+function say(m){const t=$('toast');t.firstElementChild.textContent=m;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2400)}
+const btn=(href,text,own)=>href?`<a class="btn" href="${href}"${own?'':' target="_blank" rel="noopener"'}>${text}</a>`:'';
+function action(a,t){
+  if(!data)return failed?`<div class="none">${t.fail}</div>`:'';
+  const d=data.apps[a.id]?.[os]; if(!d)return `<div class="none">${t.none}</div>`;
+  const todo=text=>data.draft?`<button class="btn" data-todo>${text}</button>`:`<div class="none">${t.soon}</div>`;
+  if(os!=='ios')return btn(d.url,t.get[os],true)||todo(t.get[os]);
+  const n=String(data.whatsapp||'').replace(/\D/g,''),wa=n&&`https://wa.me/${n}?text=${encodeURIComponent(t.wa(a[lang][0]))}`;
+  if(d.testflight)return btn(d.testflight,t.get.tf)+(wa?`<a class="alt" href="${wa}" target="_blank" rel="noopener">${t.get.ios}</a>`:'');
+  return btn(wa,t.get.ios)||todo(t.get.ios);
+}
+function draw(){
+  const t=T[lang],r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';
+  $('lang').textContent=t.other;$('h1').textContent=t.h1;$('lead').textContent=t.lead;$('pickL').textContent=t.pick;$('foot').textContent=t.foot;
+  $('seg').setAttribute('aria-label',t.pick);
+  $('seg').innerHTML=['windows','ios','android'].map(o=>`<button data-os="${o}" aria-pressed="${o===os}">${ICON[o]}<span>${t.os[o][0]}<small>${t.os[o][1]}</small></span></button>`).join('');
+  $('apps').innerHTML=APPS.map(a=>{const [n,w,tag]=a[lang],d=data?.apps[a.id]?.[os];
+    const v=d?.version?`<span>${t.ver} <bdi dir="ltr">${d.version}${d.build?` (${d.build})`:''}</bdi></span>`:'';
+    return `<article class="app${a.id===target?' target':''}" id="app-${a.id}"><div class="dev" aria-hidden="true">${a.art}</div>
+    <div><h2>${n}${tag?`<span class="tag">${tag}</span>`:''}</h2><p class="what">${w}</p>
+    <div class="meta">${v}<button class="copy" data-copy="${a.id}">${t.copy}</button></div></div>
+    <div class="get">${action(a,t)}</div></article>`}).join('');
+  const [h,p,s]=t.help[os];
+  $('help').innerHTML=`<div><h2>${h}</h2><p>${p}</p></div><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+}
+function go(){readHash();draw();if(target)$('app-'+target)?.scrollIntoView({block:'center'})}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='lang'){lang=lang==='ar'?'en':'ar';draw()}
+  else if(b.dataset.os){os=b.dataset.os;draw();$('seg').querySelector(`[data-os="${os}"]`).focus({preventScroll:true})}
+  else if(b.dataset.copy){const u=linkOf(b.dataset.copy);try{await navigator.clipboard.writeText(u);say(T[lang].copied)}catch{say(u)}}
+  else if('todo' in b.dataset)say(T[lang].soon)
+});
+addEventListener('hashchange',go);go();
+fetch('apps.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data=j}).catch(()=>{failed=true}).finally(go);
+</script>
+</body>
+</html>

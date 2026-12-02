@@ -16,7 +16,11 @@
       }
     },
     "waiter": {
-      "windows": null,
+      "windows": {
+        "version": "1.1.2",
+        "build": 7,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/waiter-windows-1.1.2-7/ThiqahWaiter1.1.2.exe"
+      },
       "android": null,
       "ios": {
         "version": "1.1.2",

@@ -19,16 +19,16 @@
 :root{
   --brand:#4073ff; --on-brand:#fff; --brand-deep:#2450cf;
   --bg:#f1f3f6; --surface:#fff; --ink:#130b33; --muted:#5d6480; --line:#dde2ec; --soft:#e8eeff;
-  --link:#2450cf; --ok:#1c7c54;
+  --link:#2450cf; --ok:#17684a; --ok-soft:#dcf3e8;
   --display:"Readex Pro","Segoe UI",Tahoma,sans-serif;
   --text:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --brand-deep:#2f5fe6; --bg:#0f1220; --surface:#181c2e; --ink:#eef1fb; --muted:#a3abc6; --line:#2b3150; --soft:#222a49;
-  --link:#9db6ff; --ok:#6fd3a6; color-scheme:dark}}
+  --link:#9db6ff; --ok:#6fd3a6; --ok-soft:#17382c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --brand-deep:#2f5fe6; --bg:#0f1220; --surface:#181c2e; --ink:#eef1fb; --muted:#a3abc6; --line:#2b3150; --soft:#222a49;
-  --link:#9db6ff; --ok:#6fd3a6; color-scheme:dark}
+  --link:#9db6ff; --ok:#6fd3a6; --ok-soft:#17382c; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0}
 img{max-width:100%}
@@ -65,6 +65,7 @@ main{padding-block:32px 48px;display:grid;gap:40px}
 .tag{font:500 .8rem/1.6 var(--text);color:var(--ok)}
 .app .what{color:var(--muted);max-width:46ch;margin-top:4px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.new{background:var(--ok-soft);color:var(--ok);border-radius:99px;padding:1px 10px;font-weight:500}
 .copy{background:none;border:0;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .get{display:grid;gap:10px}
 .btn{display:grid;place-items:center;text-align:center;text-decoration:none;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--brand-deep);color:#fff;font-weight:600;padding:10px 16px}
@@ -136,7 +137,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--mute
 <script>
 const T={
  ar:{other:'English',h1:'حمّل تطبيقات ثقة',lead:'اختر جهازك، ويظهر لك زر التحميل المناسب لكل تطبيق.',pick:'على أي جهاز تريد التثبيت؟',
-  ver:'الإصدار',copy:'نسخ رابط التطبيق',copied:'تم نسخ الرابط',none:'غير متوفر لهذا الجهاز حالياً',soon:'الرابط قيد الإضافة',fail:'تعذّر تحميل الروابط. حدّث الصفحة.',
+  ver:'الإصدار',isNew:'جديد',now:'الآن',copy:'نسخ رابط التطبيق',copied:'تم نسخ الرابط',none:'غير متوفر لهذا الجهاز حالياً',soon:'الرابط قيد الإضافة',fail:'تعذّر تحميل الروابط. حدّث الصفحة.',
   foot:'ثقة لأنظمة نقاط البيع',wa:n=>`السلام عليكم، أريد تثبيت ${n} على آيفون / آيباد.\nالبريد الإلكتروني: `,
   os:{windows:['ويندوز','كمبيوتر أو شاشة كاشير'],ios:['آيفون وآيباد','عبر TestFlight'],android:['أندرويد','هاتف أو تابلت']},
   get:{windows:'تحميل لويندوز',android:'تحميل لأندرويد',ios:'تواصل معنا عبر واتساب',tf:'تثبيت عبر TestFlight'},
@@ -144,13 +145,24 @@ const T={
    ios:['التثبيت على آيفون وآيباد','نضيفك بأنفسنا، وتصلك دعوة على بريدك.',['تواصل معنا عبر واتساب وأرسل البريد الإلكتروني المستخدم في App Store على جهازك.','حمّل تطبيق TestFlight من App Store.','افتح الدعوة التي تصلك على البريد من نفس الجهاز، واضغط تثبيت.','افتح التطبيق وأدخل رقم الحساب ورمز الجهاز.']],
    android:['بعد التحميل على أندرويد','قد يطلب الجهاز إذن التثبيت في أول مرة.',['افتح الملف الذي تم تحميله.','إذا طلب الجهاز السماح بالتثبيت من المتصفح، وافق وارجع للملف.','افتح التطبيق وأدخل رقم الحساب ورمز الجهاز.']]}},
  en:{other:'العربية',h1:'Download Thiqah apps',lead:'Choose your device and each app shows the right download.',pick:'Which device are you installing on?',
-  ver:'Version',copy:'Copy app link',copied:'Link copied',none:'Not available for this device yet',soon:'This link is being added',fail:'The links did not load. Refresh the page.',
+  ver:'Version',isNew:'New',now:'just now',copy:'Copy app link',copied:'Link copied',none:'Not available for this device yet',soon:'This link is being added',fail:'The links did not load. Refresh the page.',
   foot:'Thiqah point of sale',wa:n=>`Hello, I would like to install ${n} on iPhone / iPad.\nEmail: `,
   os:{windows:['Windows','PC or cashier terminal'],ios:['iPhone and iPad','Through TestFlight'],android:['Android','Phone or tablet']},
   get:{windows:'Download for Windows',android:'Download for Android',ios:'Contact us on WhatsApp',tf:'Install with TestFlight'},
   help:{windows:['After downloading on Windows','Installing takes about a minute.',['Open the downloaded file.','If Windows shows a protection message, choose More info, then Run anyway.','Finish the setup, open the app and enter your account number and device code.']],
    ios:['Installing on iPhone and iPad','We add you ourselves and an invitation reaches your email.',['Contact us on WhatsApp and send the email used for the App Store on your device.','Install TestFlight from the App Store.','Open the invitation email on the same device and choose Install.','Open the app and enter your account number and device code.']],
    android:['After downloading on Android','The first time, the device may ask for permission to install.',['Open the downloaded file.','If asked to allow installs from the browser, accept and go back to the file.','Open the app and enter your account number and device code.']]}}};
+// "New" badge for 24 hours after a release, counted from its publish time.
+const NEW_FOR=24*60*60*1000;
+function newText(published){
+  const age=Date.now()-Date.parse(published);
+  if(!(age<NEW_FOR)||age<-NEW_FOR)return '';
+  const min=Math.floor(Math.max(age,0)/60000),t=T[lang];
+  if(min<1)return `${t.isNew} · ${t.now}`;
+  const f=new Intl.RelativeTimeFormat(lang==='ar'?'ar-u-nu-latn':'en',{numeric:'always'});
+  return `${t.isNew} · `+(min<60?f.format(-min,'minute'):f.format(-Math.floor(min/60),'hour')).replace(/^قبل/,'منذ');
+}
+function tick(){for(const b of document.querySelectorAll('.new')){b.textContent=newText(b.dataset.published);b.hidden=!b.textContent}}
 const I='<i></i>';
 // Names, texts and drawings. Versions and links are in apps.json.
 const APPS=[
@@ -195,8 +207,9 @@ function draw(){
     const v=d?.version?`<span>${t.ver} <bdi dir="ltr">${d.version}${d.build?` (${d.build})`:''}</bdi></span>`:'';
     return `<article class="app${a.id===target?' target':''}" id="app-${a.id}"><div class="dev" aria-hidden="true">${a.art}</div>
     <div><h2>${n}${tag?`<span class="tag">${tag}</span>`:''}</h2><p class="what">${w}</p>
-    <div class="meta">${v}<button class="copy" data-copy="${a.id}">${t.copy}</button></div></div>
+    <div class="meta">${v}${d?.published?`<span class="new" data-published="${d.published}" hidden></span>`:''}<button class="copy" data-copy="${a.id}">${t.copy}</button></div></div>
     <div class="get">${action(a,t)}</div></article>`}).join('');
+  tick();
   const [h,p,s]=t.help[os];
   $('help').innerHTML=`<div><h2>${h}</h2><p>${p}</p></div><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 }
@@ -208,7 +221,7 @@ document.addEventListener('click',async e=>{
   else if(b.dataset.copy){const u=linkOf(b.dataset.copy);try{await navigator.clipboard.writeText(u);say(T[lang].copied)}catch{say(u)}}
   else if('todo' in b.dataset)say(T[lang].soon)
 });
-addEventListener('hashchange',go);go();
+addEventListener('hashchange',go);go();setInterval(tick,30000);
 fetch('apps.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data=j}).catch(()=>{failed=true}).finally(go);
 </script>
 </body>

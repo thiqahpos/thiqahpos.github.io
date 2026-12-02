@@ -57,6 +57,7 @@ def newest(releases):
                 "version": match[3],
                 "build": int(match[4]),
                 "url": file["browser_download_url"],
+                "published": release["published_at"],
             },
         )
     return {key: entry for key, (_, entry) in best.items()}, problems

@@ -13,6 +13,7 @@ Apps: `cashier`, `waiter`, `kds`, `cds`, `notifier`. Devices: `windows`, `androi
 
 The page shows the highest version and build of each app within a minute or two.
 
+- For 24 hours after it is published, the app shows a "New" badge with how long ago. It goes away by itself.
 - Hide a version: edit its release and tick **Set as a pre-release**. The page goes back to the one before it.
 - Show it again: untick it.
 - A wrong tag or a missing file: the "Update page from Releases" run in Actions fails and says what is wrong.

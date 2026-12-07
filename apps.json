@@ -11,9 +11,9 @@
       },
       "android": {
         "version": "1.3.2",
-        "build": 8,
-        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/cashier-android-1.3.2-8/ThiqahCashier1.3.2.apk",
-        "published": "2026-12-07T07:44:41Z"
+        "build": 9,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/cashier-android-1.3.2-9/ThiqahCashier1.3.2.apk",
+        "published": "2026-12-07T13:34:50Z"
       },
       "ios": {
         "version": "1.3.2",

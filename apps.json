@@ -5,9 +5,9 @@
     "cashier": {
       "windows": {
         "version": "1.3.2",
-        "build": 7,
-        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/cashier-windows-1.3.2-7/ThiqahCashier1.3.2.exe",
-        "published": "2026-12-02T15:21:01Z"
+        "build": 10,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/cashier-windows-1.3.2-10/ThiqahCashier1.3.2.exe",
+        "published": "2026-12-13T13:29:28Z"
       },
       "android": {
         "version": "1.3.2",

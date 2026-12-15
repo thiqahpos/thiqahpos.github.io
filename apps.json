@@ -41,7 +41,12 @@
       }
     },
     "kds": {
-      "windows": null,
+      "windows": {
+        "version": "1.0.2",
+        "build": 4,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/kds-windows-1.0.2-4/ThiqahKDS1.0.2.exe",
+        "published": "2026-12-15T16:28:02Z"
+      },
       "android": {
         "version": "1.0.2",
         "build": 4,

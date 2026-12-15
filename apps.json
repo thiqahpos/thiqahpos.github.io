@@ -24,9 +24,9 @@
     "waiter": {
       "windows": {
         "version": "1.1.2",
-        "build": 9,
-        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/waiter-windows-1.1.2-9/ThiqahWaiter1.1.2.exe",
-        "published": "2026-12-13T13:41:04Z"
+        "build": 11,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/waiter-windows-1.1.2-11/ThiqahWaiter1.1.2.exe",
+        "published": "2026-12-15T16:27:33Z"
       },
       "android": {
         "version": "1.1.2",

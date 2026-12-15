@@ -42,7 +42,12 @@
     },
     "kds": {
       "windows": null,
-      "android": null,
+      "android": {
+        "version": "1.0.2",
+        "build": 4,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/kds-android-1.0.2-4/ThiqahKDS1.0.2.apk",
+        "published": "2026-12-15T15:41:56Z"
+      },
       "ios": {
         "version": "1.0.2",
         "build": 2,

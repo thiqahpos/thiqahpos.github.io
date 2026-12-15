@@ -30,9 +30,9 @@
       },
       "android": {
         "version": "1.1.2",
-        "build": 9,
-        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/waiter-android-1.1.2-9/ThiqahWaiter1.1.2.apk",
-        "published": "2026-12-13T12:46:29Z"
+        "build": 11,
+        "url": "https://github.com/thiqahpos/thiqahpos.github.io/releases/download/waiter-android-1.1.2-11/ThiqahWaiter1.1.2.apk",
+        "published": "2026-12-15T15:38:07Z"
       },
       "ios": {
         "version": "1.1.2",
